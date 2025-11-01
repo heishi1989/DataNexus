@@ -1,0 +1,34 @@
+﻿<Window x:Class="DataNexus.EdgeHost.UI.View.LookupPopup"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DataNexus.EdgeHost.UI.View"
+        mc:Ignorable="d"
+        Title="LookupPopup" Height="450" Width="800">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- dòng tiêu đề hướng dẫn -->
+            <RowDefinition Height="8"/>
+            <!-- khoảng cách -->
+            <RowDefinition Height="*"/>
+            <!-- DataGrid chiếm phần còn lại -->
+        </Grid.RowDefinitions>
+
+        <!-- Hàng 1 -->
+        <TextBlock Text="Chọn một dòng (Enter/DoubleClick để chọn, Esc để đóng)" />
+
+        <!-- Hàng 3 -->
+        <DataGrid x:Name="GridLookup"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  MouseDoubleClick="GridLookup_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Mã"  Binding="{Binding Code}" Width="120"/>
+                <DataGridTextColumn Header="Tên" Binding="{Binding Name}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

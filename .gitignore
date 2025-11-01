@@ -1,0 +1,49 @@
+# Build output
+bin/
+obj/
+[Bb]uild/
+[Ll]ogs/
+
+# VS / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Publish + artifacts
+artifacts/
+*.nupkg
+*.snupkg
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Tools
+*.generated.cs
+*.cache
+*.log
+
+# Coverage
+TestResult*/
+**/TestResults/
+coverage*/
+
+# Docker / k8s runtime data
+deploy/*/dist/
+deploy/*/tmp/
+
+# App settings: giữ file mẫu, bỏ file thật
+config/appsettings.*.json
+!config/appsettings.Template.json
+
+# Local dev configs
+*.local.json
+*.Local.json
+
+# Driver plugins drop folder
+config/drivers/
+!config/.keep
+
+# EF Core local db & migrations cache (tuỳ chọn)
+*.db

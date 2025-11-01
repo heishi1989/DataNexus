@@ -1,0 +1,30 @@
+﻿<Window x:Class="DataNexus.EdgeHost.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lookup Demo" Height="180" Width="420">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <!-- hàng trống làm spacer -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Hàng 1 -->
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Mã:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <!-- TextBox Mã: bấm Space sẽ mở popup -->
+            <TextBox x:Name="TxtCode"
+                     Width="120"
+                     Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}"
+                     PreviewKeyDown="TxtCode_OnPreviewKeyDown"/>
+        </StackPanel>
+
+        <!-- Hàng 3 -->
+        <StackPanel Orientation="Horizontal" Grid.Row="2">
+            <TextBlock Text="Tên:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox Width="260"
+                     Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+    </Grid>
+</Window>
