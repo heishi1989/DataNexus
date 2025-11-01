@@ -1,16 +1,20 @@
+# ================================================
+# DataNexus Git Ignore
+# ================================================
+
 # Build output
 bin/
 obj/
 [Bb]uild/
 [Ll]ogs/
 
-# VS / Rider
+# Visual Studio / Rider
 .vs/
 .idea/
 *.user
 *.suo
 
-# Publish + artifacts
+# Publish & Artifacts
 artifacts/
 *.nupkg
 *.snupkg
@@ -19,31 +23,31 @@ artifacts/
 .DS_Store
 Thumbs.db
 
-# Tools
+# Tool-generated
 *.generated.cs
 *.cache
 *.log
 
-# Coverage
+# Coverage reports
 TestResult*/
 **/TestResults/
 coverage*/
 
-# Docker / k8s runtime data
+# Docker / temp / deploy folders
 deploy/*/dist/
 deploy/*/tmp/
 
-# App settings: giữ file mẫu, bỏ file thật
+# Config files containing secrets
 config/appsettings.*.json
-!config/appsettings.Template.json
+!config/appsettings.Template.json   # keep template version
 
-# Local dev configs
+# Local dev config
 *.local.json
 *.Local.json
 
-# Driver plugins drop folder
+# EF Core local db or SQLite
+*.db
+
+# Plugin driver drop folder (runtime)
 config/drivers/
 !config/.keep
-
-# EF Core local db & migrations cache (tuỳ chọn)
-*.db
